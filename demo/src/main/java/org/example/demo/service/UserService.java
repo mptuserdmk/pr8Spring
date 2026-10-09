@@ -75,6 +75,11 @@ public class UserService {
         return repository.findById(id).orElse(null);
     }
 
+    public User findByEmail(String email) {
+        if (email == null) return null;
+        return repository.findByEmail(email).orElse(null);
+    }
+
     public void deleteById(Long id) {
         repository.deleteById(id);
     }

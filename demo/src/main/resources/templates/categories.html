@@ -41,11 +41,14 @@
         <h2>✂️ Barbershop</h2>
         <div class="nav-links">
             <a th:href="@{/services}">Услуги</a>
-            <a th:href="@{/appointments}">Записи</a>
-            <a th:href="@{/categories}">Категории</a>
-            <a th:href="@{/users}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Пользователи</a>
+            <a th:href="@{/booking}">Онлайн-запись</a>
+            <a th:href="@{/my-appointments}">Мои записи</a>
+            <a th:href="@{/categories}" style="color: #ff758c; font-weight: 600;">Категории</a>
             <a th:href="@{/portfolios}">Портфолио</a>
+            <a th:href="@{/appointments}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Журнал записей</a>
+            <a th:href="@{/users}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Пользователи</a>
             <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">⚙ Администрирование</a>
+            <a th:href="@{/swagger-ui/index.html}" target="_blank">Swagger API</a>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
             <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;" sec:authentication="name"></span>

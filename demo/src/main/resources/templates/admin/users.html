@@ -63,11 +63,14 @@
         <h2>✂️ Barbershop <span class="admin-badge">Admin</span></h2>
         <div class="nav-links">
             <a th:href="@{/services}">Услуги</a>
-            <a th:href="@{/appointments}">Записи</a>
+            <a th:href="@{/booking}">Онлайн-запись</a>
+            <a th:href="@{/my-appointments}">Мои записи</a>
             <a th:href="@{/categories}">Категории</a>
-            <a th:href="@{/users}">Пользователи</a>
             <a th:href="@{/portfolios}">Портфолио</a>
-            <a th:href="@{/admin/users}">⚙ Панель администратора</a>
+            <a th:href="@{/appointments}">Записи</a>
+            <a th:href="@{/users}">Пользователи</a>
+            <a th:href="@{/admin/users}" style="color: #ff758c; font-weight: 600;">⚙ Панель администратора</a>
+            <a th:href="@{/swagger-ui/index.html}" target="_blank">Swagger API</a>
         </div>
         <div class="nav-user">
             <span class="nav-email" sec:authentication="name"></span>

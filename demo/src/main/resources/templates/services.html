@@ -40,12 +40,15 @@
     <header>
         <h2>✂️ Barbershop</h2>
         <div class="nav-links">
-            <a th:href="@{/services}">Услуги</a>
-            <a th:href="@{/appointments}">Записи</a>
+            <a th:href="@{/services}" style="color: #ff758c; font-weight: 600;">Услуги</a>
+            <a th:href="@{/booking}">Онлайн-запись</a>
+            <a th:href="@{/my-appointments}">Мои записи</a>
             <a th:href="@{/categories}">Категории</a>
-            <a th:href="@{/users}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Пользователи</a>
             <a th:href="@{/portfolios}">Портфолио</a>
+            <a th:href="@{/appointments}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Журнал записей</a>
+            <a th:href="@{/users}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Пользователи</a>
             <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">⚙ Администрирование</a>
+            <a th:href="@{/swagger-ui/index.html}" target="_blank">Swagger API</a>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
             <span style="color:rgba(255,255,255,0.6);font-size:0.85rem;" sec:authentication="name"></span>
@@ -60,8 +63,9 @@
         <button type="submit" class="btn">Найти</button>
     </form>
     
-    <div style="margin-bottom: 20px;" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">
-        <a th:href="@{/services/add}" class="btn">Добавить услугу</a>
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <a th:href="@{/booking}" class="btn">➕ Записаться на стрижку</a>
+        <a th:href="@{/services/add}" class="btn" style="background: rgba(255,255,255,0.15);" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Добавить услугу</a>
     </div>
 
     <table class="table" th:if="${not #lists.isEmpty(services)}">
@@ -85,6 +89,7 @@
             <td th:text="${service.price}"></td>
             <td th:text="${service.duration}"></td>
             <td class="actions">
+                <a th:href="@{/booking(serviceId=${service.id})}" class="btn" style="padding: 6px 12px; font-size: 0.85rem;">Записаться</a>
                 <a th:href="@{/services/edit/{id}(id=${service.id})}" class="btn btn-edit"
                    sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Ред.</a>
                 <a th:href="@{/services/delete/{id}(id=${service.id})}" class="btn btn-delete"

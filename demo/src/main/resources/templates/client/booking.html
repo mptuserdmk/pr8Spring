@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Онлайн-запись | Barbershop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .booking-card {
+            max-width: 650px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .alert-error {
+            background: rgba(220, 53, 69, 0.25);
+            border: 1px solid #dc3545;
+            color: #ff8595;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .service-info-badge {
+            font-size: 0.85em;
+            color: #ff758c;
+            margin-top: 4px;
+        }
+        .helper-text {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h2>✂️ Barbershop</h2>
+        <div class="nav-links">
+            <a th:href="@{/services}">Услуги</a>
+            <a th:href="@{/booking}" style="color: #ff758c; font-weight: 600;">Онлайн-запись</a>
+            <a th:href="@{/my-appointments}">Мои записи</a>
+            <a th:href="@{/portfolios}">Мастера</a>
+            <a th:href="@{/appointments}" sec:authorize="hasAnyRole('MODERATOR','ADMIN')">Журнал записей</a>
+            <a th:href="@{/admin/users}" sec:authorize="hasRole('ADMIN')">⚙ Администрирование</a>
+            <a th:href="@{/swagger-ui/index.html}" target="_blank">Swagger API</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span style="color:rgba(255,255,255,0.7);font-size:0.85rem;" sec:authentication="name"></span>
+            <a th:href="@{/logout}" style="color:#ff758c;text-decoration:none;font-size:0.85rem;">Выйти</a>
+        </div>
+    </header>
+
+    <h1>Онлайн-запись к мастеру</h1>
+    <p style="text-align: center; color: rgba(255,255,255,0.7); margin-bottom: 30px;">
+        Выберите желаемую услугу, мастера и удобное время визита
+    </p>
+
+    <div class="booking-card">
+        <div class="alert-error" th:if="${error}" th:text="${error}"></div>
+
+        <form th:action="@{/booking}" method="post">
+            <div class="form-group">
+                <label class="form-label">Услуга:</label>
+                <select name="serviceId" class="form-control" required>
+                    <option value="">-- Выберите услугу --</option>
+                    <option th:each="s : ${services}" 
+                            th:value="${s.id}" 
+                            th:text="${s.name + ' (' + s.price + ' ₽, ' + s.duration + ' мин)'}"
+                            th:selected="${selectedServiceId != null and selectedServiceId == s.id}">
+                    </option>
+                </select>
+                <div class="helper-text">Длительность и стоимость фиксируются при оформлении</div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Мастер:</label>
+                <select name="masterId" class="form-control" required>
+                    <option value="">-- Выберите мастера --</option>
+                    <option th:each="m : ${masters}" 
+                            th:value="${m.id}" 
+                            th:text="${m.email}">
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Дата и время записи:</label>
+                <input type="datetime-local" name="dateTime" id="dateTimeInput" class="form-control" required>
+                <div class="helper-text">Система автоматически проверит, свободен ли мастер на выбранный временной слот</div>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; gap: 15px;">
+                <button type="submit" class="btn" style="flex: 1;">Подтвердить запись</button>
+                <a th:href="@{/services}" class="btn" style="background: rgba(255,255,255,0.1); text-align: center;">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Устанавливаем минимальную дату в поле на текущее время + 1 час
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset() + 60);
+    const minIso = now.toISOString().slice(0, 16);
+    const dateInput = document.getElementById('dateTimeInput');
+    if (dateInput) {
+        dateInput.min = minIso;
+        if (!dateInput.value) {
+            dateInput.value = minIso;
+        }
+    }
+</script>
+</body>
+</html>
