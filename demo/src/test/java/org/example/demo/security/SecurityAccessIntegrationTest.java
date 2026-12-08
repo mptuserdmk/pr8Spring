@@ -79,4 +79,12 @@ class SecurityAccessIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith("application/json"));
     }
+
+    @Test
+    @DisplayName("GET /logout успешно завершает сессию и перенаправляет на /login?logout")
+    void logoutGetRequest_RedirectsToLoginWithLogoutParam() throws Exception {
+        mockMvc.perform(get("/logout"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?logout"));
+    }
 }
